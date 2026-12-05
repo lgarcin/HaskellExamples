@@ -22,12 +22,10 @@ churchSucc :: CI -> CI
 churchSucc a f x = a f (f x)
 
 churchPred :: CI -> CI
-churchPred a f x = extract (a inc const)
+churchPred a f x = extract (a inc (const x))
   where
-    id u = u
     extract k = k id
     inc g h = h (g f)
-    const _ = x
 
 churchInt :: Integer -> CI
 churchInt 0 = \_ x -> x
@@ -40,7 +38,7 @@ churchIsZero :: CI -> CB
 churchIsZero n = n (const churchFalse) churchTrue
 
 zero :: CI
-zero f x = x
+zero _ x = x
 
 churchIsEqual :: CI -> CI -> CB
 churchIsEqual a b

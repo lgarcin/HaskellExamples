@@ -15,4 +15,4 @@ longestCommonSuffix s1 s2 =
   reverse $ longestCommonPrefix (reverse s1) (reverse s2)
 
 longestCommonSubWord :: String -> String -> String
-longestCommonSubWord s1 s2 = s1
+longestCommonSubWord s1 _ = s1
